@@ -166,11 +166,19 @@
       "Ты делаешь мою жизнь ярче просто тем, что ты есть."
     ];
 
+    const TREAT_CHOICES = [
+      "Десерт или пирожное 🍰",
+      "Любимый напиток / кофе ☕",
+      "Своё пожелание в строке ниже ✍️"
+    ];
+
     let state = {
-      step: 0, // 0..5 вопросы, 6 — финал
+      step: 0,
       selectedOption: null,
       score: 0,
       complimentIndex: 0,
+      selectedTreatChoice: TREAT_CHOICES[0],
+      customWish: "",
       couponRedeemed: false
     };
 
@@ -265,8 +273,17 @@
       `;
     }
 
+    function getActiveWishText() {
+      const custom = state.customWish.trim();
+      if (custom) return custom;
+      if (state.selectedTreatChoice === TREAT_CHOICES[2]) return "Вкусняшка на выбор Кариши";
+      return state.selectedTreatChoice;
+    }
+
     function renderFinale() {
       const kiss = PHOTOS.kiss;
+      const activeWish = getActiveWishText();
+
       app.innerHTML = `
         <section class="glass-card rounded-3xl p-5 sm:p-6 text-center screen-enter space-y-5">
           <div>
@@ -319,18 +336,46 @@
               Купон на любую вкусняшку для Кариши
             </div>
             <p class="text-xs sm:text-sm opacity-90 mb-3">
-              Предъяви этот купон в любой момент — выберем что-нибудь вкусное и устроим приятный перерыв.
+              Выбери вариант или напиши своё пожелание — и активируй купон.
             </p>
+
+            <div class="flex flex-wrap gap-1.5 mb-2.5">
+              ${TREAT_CHOICES.map((choice, i) => {
+                const isSelected = state.selectedTreatChoice === choice && !state.customWish.trim();
+                return `
+                  <button
+                    type="button"
+                    onclick="pickTreatChoice(${i})"
+                    class="text-xs font-semibold px-3 py-1.5 rounded-xl border transition ${
+                      isSelected
+                        ? "bg-amber-950 text-amber-100 border-amber-950"
+                        : "bg-white/80 hover:bg-white text-amber-950 border-amber-300"
+                    }"
+                  >
+                    ${choice}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <input
+              type="text"
+              value="${state.customWish.replace(/"/g, "&quot;")}"
+              oninput="updateCustomWish(this.value)"
+              placeholder="Напиши своё пожелание или вкусняшку..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-amber-300 text-sm text-amber-950 placeholder:text-amber-900/50 focus:outline-none focus:ring-2 focus:ring-amber-700/40 mb-3"
+            />
+
             <button
               type="button"
               onclick="toggleCoupon()"
               class="w-full py-2.5 px-4 rounded-xl font-bold text-sm transition ${
                 state.couponRedeemed
                   ? "bg-amber-950 text-amber-100"
-                  : "bg-white/90 hover:bg-white text-amber-950 shadow-sm"
+                  : "bg-white/95 hover:bg-white text-amber-950 shadow-sm"
               }"
             >
-              ${state.couponRedeemed ? "Активирован! Вкусняшка ждёт ✓" : "Активировать купон"}
+              ${state.couponRedeemed ? `Активирован: ${activeWish} ✓` : "Активировать купон"}
             </button>
           </div>
 
@@ -370,6 +415,18 @@
       renderFinale();
     };
 
+    window.pickTreatChoice = function (idx) {
+      state.customWish = "";
+      state.selectedTreatChoice = TREAT_CHOICES[idx];
+      state.couponRedeemed = false;
+      renderFinale();
+    };
+
+    window.updateCustomWish = function (val) {
+      state.customWish = val;
+      state.couponRedeemed = false;
+    };
+
     window.toggleCoupon = function () {
       state.couponRedeemed = !state.couponRedeemed;
       renderFinale();
@@ -381,6 +438,8 @@
         selectedOption: null,
         score: 0,
         complimentIndex: 0,
+        selectedTreatChoice: TREAT_CHOICES[0],
+        customWish: "",
         couponRedeemed: false
       };
       renderQuestion();
