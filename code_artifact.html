@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Для Кариши ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 15% 15%, #ffe4ec 0%, #fff0f5 35%, #fdf2f8 65%, #fce7f3 100%);
+      overflow-x: hidden;
+      color: #1f1722;
+    }
+
+    /* Animated soft ambient blobs */
+    .ambient-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(60px);
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -30px) scale(1.1); }
+    }
+
+    /* Glassmorphism card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px -12px rgba(219, 39, 119, 0.16), 0 4px 16px -4px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Screen transitions */
+    .screen-enter {
+      animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Heartbeat animation */
+    .heart-pulse {
+      animation: heartBeat 1.6s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.14); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+      70% { transform: scale(1); }
+    }
+
+    /* Reaction pop-in */
+    .reaction-pop {
+      animation: popUp 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popUp {
+      0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Compliment text switch */
+    .compliment-anim {
+      animation: textFade 0.35s ease-out forwards;
+    }
+
+    @keyframes textFade {
+      0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Golden shimmer coupon */
+    .coupon-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+      border: 2px dashed #f59e0b;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coupon-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmerMove 3.8s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerMove {
+      0% { left: -60%; }
+      45%, 100% { left: 135%; }
+    }
+
+    /* Stamp animation */
+    .stamp-in {
+      animation: stampSlam 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.2) rotate(-14deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+    }
+
+    /* Floating mini hearts when clicking compliment */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUpHeart 1.2s ease-out forwards;
+    }
+
+    @keyframes floatUpHeart {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.7) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-95px) scale(1.3) rotate(18deg);
+      }
+    }
+
+    /* Ambient floating background hearts */
+    .bg-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: bgHeartRise linear forwards;
+    }
+
+    @keyframes bgHeartRise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.7) rotate(-10deg);
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-108vh) scale(1.15) rotate(18deg);
+      }
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6">
+
+  <!-- Ambient decorative background blobs -->
+  <div class="ambient-blob w-72 h-72 bg-pink-300 top-[-40px] left-[-50px]"></div>
+  <div class="ambient-blob w-80 h-80 bg-rose-200 bottom-[-60px] right-[-40px]" style="animation-delay: -5s;"></div>
+  <div class="ambient-blob w-60 h-60 bg-amber-200 top-[40%] left-[60%]" style="animation-delay: -9s;"></div>
+
+  <!-- Floating Background Hearts Layer -->
+  <div id="bg-hearts-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-[1]"></div>
+
+  <!-- Sound Toggle Button -->
+  <button
+    id="btn-sound-toggle"
+    type="button"
+    aria-label="Переключить звук"
+    title="Звуковые эффекты"
+    class="fixed top-3.5 right-3.5 z-40 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md border border-rose-100 shadow-sm flex items-center justify-center text-base text-rose-600 hover:bg-white active:scale-95 transition"
+  >
+    🔊
+  </button>
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main App Container (Mobile-first card) -->
+  <main id="app" class="relative z-10 w-full max-w-[430px] mx-auto my-auto">
+
+    <!-- ==================== 1. WELCOME SCREEN ==================== -->
+    <section id="screen-welcome" class="glass-card rounded-3xl p-7 sm:p-8 text-center screen-enter">
+      <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-gradient-to-tr from-rose-500 to-pink-400 flex items-center justify-center shadow-lg shadow-rose-300/60 heart-pulse">
+        <span class="text-5xl select-none">💌</span>
+      </div>
+
+      <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-semibold tracking-wide uppercase mb-3">
+        Для самой прекрасной — Кариши
+      </span>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight mb-3">
+        Для Кариши ❤️
+      </h1>
+
+      <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-7">
+        Маленькое приложение-открытка специально для тебя. Внутри — наши любимые моменты, пара вопросов, комплименты и один сладкий сюрприз!
+      </p>
+
+      <button
+        id="btn-start"
+        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 text-white font-bold text-base sm:text-lg shadow-lg shadow-rose-400/40 hover:shadow-xl hover:brightness-105 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2"
+      >
+        <span>Открыть открытку</span>
+        <span class="text-xl">💖</span>
+      </button>
+    </section>
+
+    <!-- ==================== 2. QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden glass-card rounded-3xl p-5 sm:p-6">
+      <!-- Top Progress Bar -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-rose-600 mb-1.5">
+          <span id="quiz-step-label">Вопрос 1 из 6</span>
+          <span id="quiz-percent">17%</span>
+        </div>
+        <div class="w-full h-2 bg-rose-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 rounded-full transition-all duration-500 ease-out" style="width: 16.6%;"></div>
+        </div>
+      </div>
+
+      <!-- Photo Frame -->
+      <div class="relative w-full aspect-[4/4] sm:aspect-[4/3.8] rounded-2xl overflow-hidden bg-rose-50 mb-4 shadow-md border border-white">
+        <!-- Single Photo Container -->
+        <div id="quiz-single-photo-wrap" class="w-full h-full">
+          <img
+            id="quiz-photo"
+            src=""
+            alt="Наше фото"
+            class="w-full h-full object-cover transition-transform duration-500"
+          >
+        </div>
+
+        <!-- Dual Photo Collage Container (for Question 5) -->
+        <div id="quiz-dual-photo-wrap" class="hidden w-full h-full grid grid-cols-2 gap-1 bg-white">
+          <img
+            id="quiz-photo-left"
+            src=""
+            alt="Мы вместе 1"
+            class="w-full h-full object-cover"
+          >
+          <img
+            id="quiz-photo-right"
+            src=""
+            alt="Мы вместе 2"
+            class="w-full h-full object-cover"
+          >
+        </div>
+
+        <div id="quiz-photo-badge" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-[11px] font-medium">
+          📸 Момент #1
+        </div>
+      </div>
+
+      <!-- Question Title -->
+      <h2 id="quiz-question" class="text-lg sm:text-xl font-bold text-gray-900 leading-snug mb-4">
+        Вопрос загружается...
+      </h2>
+
+      <!-- Options Container -->
+      <div id="quiz-options" class="space-y-2.5">
+        <!-- Buttons injected via JS -->
+      </div>
+
+      <!-- Reaction & Next Button Box -->
+      <div id="quiz-reaction-box" class="hidden mt-4 pt-4 border-t border-rose-100 reaction-pop">
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200/70 mb-3.5">
+          <p id="quiz-reaction-text" class="text-sm sm:text-[15px] font-medium text-rose-900 leading-relaxed"></p>
+        </div>
+        <button
+          id="btn-next"
+          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-base shadow-md shadow-rose-300/50 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+        >
+          <span id="btn-next-text">Дальше</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FINALE SCREEN ==================== -->
+    <section id="screen-finale" class="hidden space-y-4">
+
+      <!-- Card 1: Hero Couple Photo & Romantic Note -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 text-center screen-enter">
+        <div class="relative w-full aspect-[4/3.6] rounded-2xl overflow-hidden mb-4 shadow-md border-2 border-white">
+          <img
+            id="finale-hero-photo"
+            src="IMG_4839.jpeg"
+            alt="Мы с Каришей"
+            class="w-full h-full object-cover object-center"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end justify-center p-3">
+            <span class="text-white text-xs font-semibold tracking-wide bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">
+              Любимый кадр ❤️
+            </span>
+          </div>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 mb-2">
+          Кариша, ты — моё главное счастье ✨
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+          Ты делаешь каждый мой день ярче, теплее и веселее. Спасибо, что ты есть рядом со мной!
+        </p>
+      </div>
+
+      <!-- Card 2: Interactive Compliment Generator -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 text-center screen-enter" style="animation-delay: 0.1s;">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold mb-3">
+          <span>💌</span>
+          <span>Комплименты для Кариши</span>
+        </div>
+
+        <div class="min-h-[88px] flex items-center justify-center p-4 rounded-2xl bg-white/90 border border-pink-100 shadow-inner mb-4">
+          <p id="compliment-text" class="text-base sm:text-lg font-semibold text-gray-800 leading-snug compliment-anim">
+            Кариша, с тобой даже на остановке «Красивая» ты — главный экспонат 😍
+          </p>
+        </div>
+
+        <button
+          id="btn-compliment"
+          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-sm sm:text-base shadow-md shadow-pink-300/50 hover:brightness-105 active:scale-[0.97] transition-all flex items-center justify-center gap-2"
+        >
+          <span>Нажми для комплимента ✨</span>
+        </button>
+      </div>
+
+      <!-- Card 3: Golden Coupon for a Sweet Treat -->
+      <div class="coupon-box coupon-shimmer rounded-3xl p-5 sm:p-6 shadow-xl screen-enter" style="animation-delay: 0.2s;">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-1 rounded-lg">
+            Персональный купон для Кариши
+          </span>
+          <span class="text-xl">🎁</span>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-extrabold text-amber-950 leading-tight mb-2">
+          Золотой купон для Кариши на любую вкусняшку 🍰☕🍓
+        </h3>
+
+        <p class="text-amber-900/90 text-xs sm:text-sm leading-relaxed mb-4">
+          Действует в любое время суток: обменивается на любимые сладости, кофе, роллы или десерт с обязательной доставкой и обнимашками.
+        </p>
+
+        <!-- Quick Treat Selector -->
+        <div id="treat-selector" class="mb-4">
+          <p class="text-xs font-bold text-amber-900 mb-2">Выбери, чего хочется прямо сейчас:</p>
+          <div class="flex flex-wrap gap-1.5 mb-2.5" id="treat-chips">
+            <button type="button" data-treat="Любимый кофе и десерт ☕🍰" class="treat-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/80 hover:bg-white text-amber-950 border border-amber-300 transition active:scale-95">
+              Любимый кофе и десерт ☕🍰
+            </button>
+            <button type="button" data-treat="Роллы / пицца на вечер 🍕🍣" class="treat-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/80 hover:bg-white text-amber-950 border border-amber-300 transition active:scale-95">
+              Роллы / пицца на вечер 🍕🍣
+            </button>
+            <button type="button" data-treat="Мороженое и шоколадки 🍫🍨" class="treat-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/80 hover:bg-white text-amber-950 border border-amber-300 transition active:scale-95">
+              Мороженое и шоколадки 🍫🍨
+            </button>
+          </div>
+          <input
+            id="treat-custom-input"
+            type="text"
+            placeholder="Или напиши свой секретный вариант..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-amber-300 text-sm text-amber-950 placeholder-amber-700/50 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          >
+        </div>
+
+        <!-- Activate Button -->
+        <button
+          id="btn-activate-coupon"
+          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/30 hover:brightness-105 active:scale-[0.98] transition-all"
+        >
+          Активировать купон 🍫
+        </button>
+
+        <!-- Activated Stamp State -->
+        <div id="coupon-activated-box" class="hidden mt-3 p-4 rounded-2xl bg-white/95 border-2 border-emerald-500 text-center stamp-in">
+          <div class="inline-block px-3 py-1 rounded-md bg-emerald-100 text-emerald-800 font-black text-xs tracking-wider uppercase mb-1.5">
+            ✅ АКТИВИРОВАНО ДЛЯ КАРИШИ
+          </div>
+          <p id="coupon-date-text" class="text-[11px] font-semibold text-emerald-700 mb-1.5"></p>
+          <p id="coupon-chosen-text" class="text-sm font-bold text-gray-900 mb-1.5">
+            Заказ: Любимая вкусняшка 🍫
+          </p>
+          <p class="text-xs text-gray-600 leading-snug">
+            Сделай скриншот и отправь мне, чтобы обналичить вкусняшку! 😉
+          </p>
+        </div>
+      </div>
+
+      <!-- Replay Button -->
+      <div class="text-center pt-1 pb-4">
+        <button
+          id="btn-replay"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/70 hover:bg-white text-gray-600 hover:text-rose-600 text-xs font-semibold shadow-sm transition"
+        >
+          <span>↺</span>
+          <span>Пройти открытку ещё раз</span>
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== FALLBACK SVG GENERATOR ====================
+    function createFallbackDataUri(emoji, title) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe4e6"/>
+            <stop offset="100%" stop-color="#fce7f3"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="500" fill="url(#g)"/>
+        <circle cx="300" cy="210" r="85" fill="#ffffff" opacity="0.75"/>
+        <text x="300" y="232" font-size="76" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+        <text x="300" y="345" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#be123c" text-anchor="middle">${title}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // ==================== SOFT WEB AUDIO SOUND FX ====================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playSoftTone(type = 'tap') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'tap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.09); // E5
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'celebrate') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + i * 0.07);
+            g.gain.setValueAtTime(0.07, now + i * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.35);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + i * 0.07);
+            o.stop(now + i * 0.07 + 0.36);
+          });
+        }
+      } catch (e) {
+        // Silently ignore if audio is blocked
+      }
+    }
+
+    // ==================== DATA ====================
+    const quizData = [
+      {
+        photo: 'IMG_5625.jpg',
+        fallbackEmoji: '🚏✨',
+        fallbackLabel: 'Остановка «Красивая»',
+        objectPosition: 'center center',
+        badge: '📸 Остановка «Красивая»',
+        question: 'Как называется самая правильная остановка в городе?',
+        options: ['Центральная', 'Красивая', 'У дома'],
+        correctOption: 'Красивая',
+        getReaction: (selected) => {
+          if (selected === 'Красивая') {
+            return 'Абсолютно верно, Кариша! Особенно когда ты стоишь рядом ❤️';
+          }
+          return 'Почти! Но правильный ответ — «Красивая», Кариша, особенно когда ты рядом 😉';
+        }
+      },
+      {
+        photo: 'IMG_5580.png',
+        fallbackEmoji: '🍗👑',
+        fallbackLabel: 'Главное украшение стола',
+        objectPosition: 'center 25%',
+        badge: '📸 Шедевр кулинарии',
+        question: 'Если бы ты была праздничным блюдом, то каким именно?',
+        options: [
+          'Хрустящей курочкой с лимоном',
+          'Главным украшением стола',
+          'Тем самым перекусом в 2 часа ночи'
+        ],
+        getReaction: () => 'И в любом виде, Кариша — стопроцентный шедевр! 😂❤️'
+      },
+      {
+        photo: 'IMG_5482.jpg',
+        fallbackEmoji: '🍷🏡',
+        fallbackLabel: 'Идеальный вечер пятницы',
+        objectPosition: 'center 30%',
+        badge: '📸 Пятничный вайб',
+        question: 'Идеальный вечер пятницы — это...',
+        options: [
+          'Домашний чилл в любимой футболке',
+          'Бокал чего-нибудь вкусного и смех без остановки',
+          'Всё сразу, пока никто не трогает'
+        ],
+        getReaction: () => 'Согласен на все сто. С тобой даже просто сидеть дома — кайф ✨'
+      },
+      {
+        photo: 'IMG_5360.jpg',
+        fallbackEmoji: '😴💕',
+        fallbackLabel: 'Сладкий сон Кариши',
+        objectPosition: 'center 35%',
+        badge: '📸 Секретный режим',
+        question: 'Главная суперспособность Кариши — это...',
+        options: [
+          'Уснуть в любой позе за 3 минуты',
+          'Выглядеть мило даже во сне',
+          'Забирать всё одеяло'
+        ],
+        getReaction: () => 'Вторая суперспособность засчитана официально! 😴💕'
+      },
+      {
+        photos: ['IMG_5295.jpeg', 'IMG_5038.jpg'],
+        fallbackEmojis: ['🥳❤️', '🤪💕'],
+        fallbackLabels: ['Наш вайб', 'Моменты вместе'],
+        objectPosition: 'center 22%',
+        badge: '📸 Мы вместе',
+        question: 'Что мне нравится в нас больше всего?',
+        options: [
+          'Что мы можем и дурачиться, и обниматься',
+          'Наш вайб',
+          'Каждый момент вместе'
+        ],
+        getReaction: () => 'И я хочу, чтобы таких кадров становилось только больше 🥰'
+      },
+      {
+        photo: 'IMG_4839.jpeg',
+        fallbackEmoji: '🌅💑',
+        fallbackLabel: 'Закат и обнимашки',
+        objectPosition: 'center 25%',
+        badge: '📸 Финальный вопрос',
+        question: 'Кариша, готова получить порцию комплиментов и маленький сюрприз?',
+        options: ['Конечно, да!', 'Ну ладно, уговорил'],
+        getReaction: () => 'Тогда лови, Кариша! 💖',
+        nextButtonLabel: 'Открыть сюрприз ✨'
+      }
+    ];
+
+    const complimentsList = [
+      'Кариша, с тобой даже на остановке «Красивая» ты — главный экспонат 😍',
+      'Твоя улыбка, Кариша, заряжает лучше любого кофе по утрам ☕✨',
+      'Кариша, ты одинаково прекрасна и на вечеринке, и в домашней футболке 💖',
+      'У тебя самое заразительное чувство юмора на свете, Кариша 😂❤️',
+      'Рядом с тобой всегда так уютно, тепло и спокойно, Кариша 🥰',
+      'Ты невероятно милая, даже когда спишь и забираешь одеяло 😴💕',
+      'Кариша, с тобой любой обычный день превращается в маленький праздник 🎉',
+      'Твои глаза — мой самый любимый вид во вселенной ✨',
+      'Кариша, ты моя любимая супергероиня и главный источник вдохновения 🦸‍♀️💫',
+      'Обожаю наши дурацкие шутки и то, как мы смеёмся вместе 🤭❤️',
+      'Ты умеешь сделать особенным абсолютно любой момент, Кариша 🌟',
+      'Мне безумно повезло, что рядом со мной именно ты, Кариша 💞',
+      'Кариша, твоя нежность и искренность делают этот мир намного лучше 🌸'
+    ];
+
+    // ==================== STATE ====================
+    let currentQuestionIndex = 0;
+    let answeredCurrent = false;
+    let currentComplimentIndex = 0;
+    let selectedTreat = '';
+
+    // ==================== DOM ELEMENTS ====================
+    const screenWelcome = document.getElementById('screen-welcome');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenFinale = document.getElementById('screen-finale');
+
+    const btnSoundToggle = document.getElementById('btn-sound-toggle');
+    const bgHeartsLayer = document.getElementById('bg-hearts-layer');
+
+    const btnStart = document.getElementById('btn-start');
+    const quizStepLabel = document.getElementById('quiz-step-label');
+    const quizPercent = document.getElementById('quiz-percent');
+    const quizProgressBar = document.getElementById('quiz-progress-bar');
+    const quizSinglePhotoWrap = document.getElementById('quiz-single-photo-wrap');
+    const quizDualPhotoWrap = document.getElementById('quiz-dual-photo-wrap');
+    const quizPhoto = document.getElementById('quiz-photo');
+    const quizPhotoLeft = document.getElementById('quiz-photo-left');
+    const quizPhotoRight = document.getElementById('quiz-photo-right');
+    const quizPhotoBadge = document.getElementById('quiz-photo-badge');
+    const quizQuestion = document.getElementById('quiz-question');
+    const quizOptions = document.getElementById('quiz-options');
+    const quizReactionBox = document.getElementById('quiz-reaction-box');
+    const quizReactionText = document.getElementById('quiz-reaction-text');
+    const btnNext = document.getElementById('btn-next');
+    const btnNextText = document.getElementById('btn-next-text');
+
+    const finaleHeroPhoto = document.getElementById('finale-hero-photo');
+    const complimentText = document.getElementById('compliment-text');
+    const btnCompliment = document.getElementById('btn-compliment');
+
+    const treatChips = document.querySelectorAll('.treat-chip');
+    const treatCustomInput = document.getElementById('treat-custom-input');
+    const btnActivateCoupon = document.getElementById('btn-activate-coupon');
+    const couponActivatedBox = document.getElementById('coupon-activated-box');
+    const couponDateText = document.getElementById('coupon-date-text');
+    const couponChosenText = document.getElementById('coupon-chosen-text');
+    const btnReplay = document.getElementById('btn-replay');
+
+    // Attach graceful fallback to finale photo
+    finaleHeroPhoto.onerror = () => {
+      finaleHeroPhoto.src = createFallbackDataUri('🌅❤️', 'Мы с Каришей');
+    };
+
+    // ==================== AMBIENT FLOATING HEARTS ====================
+    function spawnBackgroundHeart() {
+      const icons = ['💗', '💖', '💕', '🌸', '✨'];
+      const heart = document.createElement('span');
+      heart.className = 'bg-heart select-none';
+      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+      heart.style.left = `${Math.random() * 94 + 2}vw`;
+      heart.style.fontSize = `${14 + Math.random() * 14}px`;
+      const duration = 7 + Math.random() * 6;
+      heart.style.animationDuration = `${duration}s`;
+      bgHeartsLayer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+    setInterval(spawnBackgroundHeart, 1400);
+    spawnBackgroundHeart();
+
+    btnSoundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      btnSoundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSoftTone('tap');
+    });
+
+    // ==================== CONFETTI ENGINE ====================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 90) {
+      const colors = ['#f43f5e', '#ec4899', '#fbbf24', '#fb7185', '#f59e0b', '#a855f7'];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 80,
+          w: 7 + Math.random() * 7,
+          h: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.5 + Math.random() * 4,
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!confettiAnimationId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.rotation += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.y > canvas.height + 30) {
+          confettiPieces.splice(idx, 1);
+        }
+      });
+
+      if (confettiPieces.length > 0) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimationId = null;
+      }
+    }
+
+    // ==================== QUIZ LOGIC ====================
+    function renderQuestion(index) {
+      answeredCurrent = false;
+      const item = quizData[index];
+      const total = quizData.length;
+      const step = index + 1;
+      const percent = Math.round((step / total) * 100);
+
+      // Animate card re-entry
+      screenQuiz.classList.remove('screen-enter');
+      void screenQuiz.offsetWidth;
+      screenQuiz.classList.add('screen-enter');
+
+      quizStepLabel.textContent = `Вопрос ${step} из ${total}`;
+      quizPercent.textContent = `${percent}%`;
+      quizProgressBar.style.width = `${percent}%`;
+
+      if (item.photos && Array.isArray(item.photos)) {
+        quizSinglePhotoWrap.classList.add('hidden');
+        quizDualPhotoWrap.classList.remove('hidden');
+
+        quizPhotoLeft.src = item.photos[0];
+        quizPhotoLeft.style.objectPosition = item.objectPosition || 'center center';
+        quizPhotoLeft.onerror = () => {
+          quizPhotoLeft.src = createFallbackDataUri(
+            item.fallbackEmojis?.[0] || '💖',
+            item.fallbackLabels?.[0] || 'Фото 1'
+          );
+        };
+
+        quizPhotoRight.src = item.photos[1];
+        quizPhotoRight.style.objectPosition = item.objectPosition || 'center center';
+        quizPhotoRight.onerror = () => {
+          quizPhotoRight.src = createFallbackDataUri(
+            item.fallbackEmojis?.[1] || '🥰',
+            item.fallbackLabels?.[1] || 'Фото 2'
+          );
+        };
+      } else {
+        quizDualPhotoWrap.classList.add('hidden');
+        quizSinglePhotoWrap.classList.remove('hidden');
+
+        quizPhoto.src = item.photo;
+        quizPhoto.style.objectPosition = item.objectPosition || 'center center';
+        quizPhoto.onerror = () => {
+          quizPhoto.src = createFallbackDataUri(
+            item.fallbackEmoji || '📸',
+            item.fallbackLabel || `Момент #${step}`
+          );
+        };
+      }
+
+      quizPhotoBadge.textContent = item.badge;
+      quizQuestion.textContent = item.question;
+
+      // Reset reaction box
+      quizReactionBox.classList.add('hidden');
+      btnNextText.textContent = item.nextButtonLabel || 'Дальше';
+
+      // Render options
+      quizOptions.innerHTML = '';
+      item.options.forEach((optionText) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = optionText;
+        btn.className =
+          'w-full text-left px-4 py-3.5 rounded-2xl bg-white/90 hover:bg-rose-50 border border-rose-100 text-gray-800 font-semibold text-sm sm:text-[15px] shadow-sm transition-all duration-200 active:scale-[0.98] flex items-center justify-between gap-2';
+
+        btn.addEventListener('click', () => handleOptionSelect(btn, optionText, item));
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    function handleOptionSelect(selectedBtn, selectedText, item) {
+      playSoftTone('tap');
+      const allButtons = quizOptions.querySelectorAll('button');
+
+      // Style all buttons cleanly
+      allButtons.forEach((b) => {
+        b.classList.remove(
+          'bg-gradient-to-r',
+          'from-rose-500',
+          'to-pink-500',
+          'text-white',
+          'border-transparent',
+          'shadow-md',
+          'ring-2',
+          'ring-emerald-400',
+          'bg-emerald-50',
+          'text-emerald-900'
+        );
+        b.classList.add('bg-white/80', 'text-gray-700', 'border-rose-100');
+      });
+
+      // Highlight selected button
+      selectedBtn.classList.remove('bg-white/80', 'text-gray-700', 'border-rose-100');
+      selectedBtn.classList.add(
+        'bg-gradient-to-r',
+        'from-rose-500',
+        'to-pink-500',
+        'text-white',
+        'border-transparent',
+        'shadow-md'
+      );
+
+      // If Q1 and user didn't pick "Красивая", softly highlight "Красивая" too
+      if (item.correctOption && selectedText !== item.correctOption) {
+        allButtons.forEach((b) => {
+          if (b.textContent === item.correctOption) {
+            b.classList.remove('bg-white/80', 'text-gray-700');
+            b.classList.add('bg-emerald-50', 'text-emerald-900', 'ring-2', 'ring-emerald-400');
+          }
+        });
+      }
+
+      // Show reaction
+      quizReactionText.textContent = item.getReaction(selectedText);
+      if (!answeredCurrent) {
+        quizReactionBox.classList.remove('hidden');
+        answeredCurrent = true;
+      } else {
+        quizReactionBox.classList.remove('reaction-pop');
+        void quizReactionBox.offsetWidth;
+        quizReactionBox.classList.add('reaction-pop');
+      }
+
+      // Smooth scroll down on small screens so Next button is visible
+      setTimeout(() => {
+        quizReactionBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 80);
+    }
+
+    // ==================== NAVIGATION ====================
+    btnStart.addEventListener('click', () => {
+      playSoftTone('tap');
+      screenWelcome.classList.add('hidden');
+      screenQuiz.classList.remove('hidden');
+      currentQuestionIndex = 0;
+      renderQuestion(currentQuestionIndex);
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (currentQuestionIndex < quizData.length - 1) {
+        playSoftTone('tap');
+        currentQuestionIndex++;
+        renderQuestion(currentQuestionIndex);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        // Transition to Finale
+        playSoftTone('celebrate');
+        screenQuiz.classList.add('hidden');
+        screenFinale.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        launchConfetti(110);
+      }
+    });
+
+    // ==================== COMPLIMENTS GENERATOR ====================
+    function spawnFloatingHeart(x, y) {
+      const hearts = ['💖', '💕', '✨', '❤️', '🥰'];
+      const el = document.createElement('span');
+      el.className = 'floating-heart text-2xl select-none';
+      el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      el.style.left = `${x - 12 + (Math.random() - 0.5) * 40}px`;
+      el.style.top = `${y - 16}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
+    }
+
+    btnCompliment.addEventListener('click', (e) => {
+      playSoftTone('tap');
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * complimentsList.length);
+      } while (nextIdx === currentComplimentIndex && complimentsList.length > 1);
+
+      currentComplimentIndex = nextIdx;
+      complimentText.classList.remove('compliment-anim');
+      void complimentText.offsetWidth;
+      complimentText.textContent = complimentsList[currentComplimentIndex];
+      complimentText.classList.add('compliment-anim');
+
+      const rect = btnCompliment.getBoundingClientRect();
+      const clickX = e.clientX || rect.left + rect.width / 2;
+      const clickY = e.clientY || rect.top;
+      spawnFloatingHeart(clickX, clickY);
+      spawnFloatingHeart(clickX, clickY);
+    });
+
+    // ==================== COUPON INTERACTION ====================
+    treatChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        playSoftTone('tap');
+        treatChips.forEach((c) => {
+          c.classList.remove('bg-amber-500', 'text-white', 'border-amber-600');
+          c.classList.add('bg-white/80', 'text-amber-950', 'border-amber-300');
+        });
+        chip.classList.remove('bg-white/80', 'text-amber-950', 'border-amber-300');
+        chip.classList.add('bg-amber-500', 'text-white', 'border-amber-600');
+
+        selectedTreat = chip.dataset.treat;
+        treatCustomInput.value = selectedTreat;
+      });
+    });
+
+    treatCustomInput.addEventListener('input', () => {
+      selectedTreat = treatCustomInput.value.trim();
+      treatChips.forEach((c) => {
+        c.classList.remove('bg-amber-500', 'text-white', 'border-amber-600');
+        c.classList.add('bg-white/80', 'text-amber-950', 'border-amber-300');
+      });
+    });
+
+    btnActivateCoupon.addEventListener('click', () => {
+      playSoftTone('celebrate');
+      const finalTreat = treatCustomInput.value.trim() || selectedTreat || 'Любимая вкусняшка 🍫';
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      couponDateText.textContent = `Дата активации: ${formattedDate}`;
+      couponChosenText.textContent = `Заказ: ${finalTreat}`;
+
+      btnActivateCoupon.textContent = 'Купон активирован ✓';
+      btnActivateCoupon.classList.remove('from-amber-500', 'to-orange-500');
+      btnActivateCoupon.classList.add('from-emerald-500', 'to-teal-500');
+
+      couponActivatedBox.classList.remove('hidden');
+      launchConfetti(110);
+
+      setTimeout(() => {
+        couponActivatedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    });
+
+    // ==================== REPLAY ====================
+    btnReplay.addEventListener('click', () => {
+      playSoftTone('tap');
+      screenFinale.classList.add('hidden');
+      screenWelcome.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
